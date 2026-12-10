@@ -1,0 +1,49 @@
+diff --git a/smali_classes2/com/baidu/carlife/core/base/tts/LocalAudioDataPlayer.smali b/smali_classes2/com/baidu/carlife/core/base/tts/LocalAudioDataPlayer.smali
+--- a/smali_classes2/com/baidu/carlife/core/base/tts/LocalAudioDataPlayer.smali
++++ b/smali_classes2/com/baidu/carlife/core/base/tts/LocalAudioDataPlayer.smali
+@@ -859,6 +859,45 @@
+     return v0
+ .end method
+ 
++.method public tryPlayGreeting([B)Z
++    .locals 2
++
++    invoke-static {}, Lcom/baidu/carlife/sdk/CarlifeCoreSDK;->getInstance()Lcom/baidu/carlife/sdk/CarlifeCoreSDK;
++    move-result-object v0
++    invoke-virtual {v0}, Lcom/baidu/carlife/sdk/CarlifeCoreSDK;->isCarlifeConnected()Z
++    move-result v0
++    if-eqz v0, :busy
++
++    invoke-static {}, Lcom/baidu/carlife/core/audio/AudioUtil;->isConnected()Z
++    move-result v0
++    if-eqz v0, :busy
++
++    invoke-static {}, Lcom/baidu/carlife/core/audio/CarLifeAudioManager;->getInstance()Lcom/baidu/carlife/core/audio/CarLifeAudioManager;
++    move-result-object v0
++    invoke-virtual {v0}, Lcom/baidu/carlife/core/audio/CarLifeAudioManager;->isDuringPhone()Z
++    move-result v1
++    if-nez v1, :busy
++    invoke-virtual {v0}, Lcom/baidu/carlife/core/audio/CarLifeAudioManager;->isDuringVr()Z
++    move-result v1
++    if-nez v1, :busy
++
++    iget-object v0, p0, Lcom/baidu/carlife/core/base/tts/LocalAudioDataPlayer;->mPlayState:Lcom/baidu/carlife/core/base/arouter/TtsPlayState;
++    sget-object v1, Lcom/baidu/carlife/core/base/arouter/TtsPlayState;->FINISHED:Lcom/baidu/carlife/core/base/arouter/TtsPlayState;
++    if-ne v0, v1, :busy
++    invoke-virtual {p0}, Lcom/baidu/carlife/core/base/tts/LocalAudioDataPlayer;->isPlaying()Z
++    move-result v0
++    if-nez v0, :busy
++
++    const/4 v0, 0x0
++    invoke-virtual {p0, p1, v0}, Lcom/baidu/carlife/core/base/tts/LocalAudioDataPlayer;->playAudio([BLcom/baidu/carlife/core/base/arouter/TtsCallback;)V
++    const/4 v0, 0x1
++    return v0
++
++    :busy
++    const/4 v0, 0x0
++    return v0
++.end method
++
+ .method public playAudio([BLcom/baidu/carlife/core/base/arouter/TtsCallback;)V
+     .locals 5
+ 

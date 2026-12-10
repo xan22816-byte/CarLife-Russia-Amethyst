@@ -1,0 +1,25 @@
+diff --git a/smali_classes2/com/baidu/carlife/core/mix/MixConnectManager.smali b/smali_classes2/com/baidu/carlife/core/mix/MixConnectManager.smali
+--- a/smali_classes2/com/baidu/carlife/core/mix/MixConnectManager.smali
++++ b/smali_classes2/com/baidu/carlife/core/mix/MixConnectManager.smali
+@@ -469,6 +469,8 @@
+     .line 319
+     invoke-virtual {v0, v3, v1}, Lcom/baidu/carlife/core/connect/listener/MessageDispatcher;->onConnectChange(II)V
+ 
++    invoke-static {}, Lcom/baidu/carlife/ru/ProjectionGreeting;->onProjectionDetached()V
++
+     .line 322
+     invoke-static {}, Lcom/baidu/carlife/core/screen/video/DeveloperVideoConfigs;->getInstance()Lcom/baidu/carlife/core/screen/video/DeveloperVideoConfigs;
+ 
+@@ -595,6 +597,12 @@
+     .line 306
+     invoke-virtual {v0, v1, v2}, Lcom/baidu/carlife/core/connect/listener/MessageDispatcher;->onConnectChange(II)V
+ 
++    invoke-static {}, Lcom/baidu/carlife/core/AppContext;->getInstance()Lcom/baidu/carlife/core/AppContext;
++
++    move-result-object v0
++
++    invoke-static {v0}, Lcom/baidu/carlife/ru/ProjectionGreeting;->onProjectionReady(Landroid/content/Context;)V
++
+     return-void
+ .end method
+ 
